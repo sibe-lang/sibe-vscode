@@ -1,0 +1,800 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Sibe",
+  "scopeName": "source.sibe",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#chars"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#import-declaration"
+    },
+    {
+      "include": "#struct-declaration"
+    },
+    {
+      "include": "#enum-declaration"
+    },
+    {
+      "include": "#impl-declaration"
+    },
+    {
+      "include": "#function-declaration"
+    },
+    {
+      "include": "#variable-declarations"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#self-keyword"
+    },
+    {
+      "include": "#struct-literal"
+    },
+    {
+      "include": "#qualified-type"
+    },
+    {
+      "include": "#primitive-types"
+    },
+    {
+      "include": "#function-call"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
+      "include": "#user-types"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.sibe",
+          "match": "///.*$"
+        },
+        {
+          "name": "comment.line.double-slash.sibe",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.sibe",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.sibe",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.sibe",
+          "match": "\\\\(?:[ntr\\\\\"'0]|x[0-9a-fA-F]{2})"
+        },
+        {
+          "name": "constant.character.escape.sibe",
+          "match": "\\{\\{|\\}\\}"
+        },
+        {
+          "name": "punctuation.definition.template-expression.sibe",
+          "match": "\\{\\}"
+        },
+        {
+          "name": "meta.template.expression.sibe",
+          "match": "(\\{)([a-zA-Z_][a-zA-Z0-9_]*)(\\})",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.template-expression.begin.sibe"
+            },
+            "2": {
+              "name": "variable.other.readwrite.sibe"
+            },
+            "3": {
+              "name": "punctuation.definition.template-expression.end.sibe"
+            }
+          }
+        }
+      ]
+    },
+    "chars": {
+      "name": "string.quoted.single.sibe",
+      "match": "'(?:[^'\\\\]|\\\\(?:[ntr\\\\'\"0]|x[0-9a-fA-F]{2}))'"
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "string.other.attribute.sibe",
+          "match": "@[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.sibe",
+          "match": "\\b0[xX][0-9a-fA-F][0-9a-fA-F_]*\\b"
+        },
+        {
+          "name": "constant.numeric.binary.sibe",
+          "match": "\\b0[bB][01][01_]*\\b"
+        },
+        {
+          "name": "constant.numeric.octal.sibe",
+          "match": "\\b0[oO][0-7][0-7_]*\\b"
+        },
+        {
+          "name": "constant.numeric.float.sibe",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*\\b"
+        },
+        {
+          "name": "constant.numeric.integer.sibe",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+    "import-declaration": {
+      "patterns": [
+        {
+          "begin": "\\b(import)\\s*(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.import.sibe"
+            },
+            "2": {
+              "name": "punctuation.brackets.curly.sibe"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.brackets.curly.sibe"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "name": "entity.name.type.sibe",
+              "match": "[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*"
+            }
+          ]
+        },
+        {
+          "match": "\\b(import)\\s+([a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.sibe"
+            },
+            "2": {
+              "name": "entity.name.type.sibe"
+            }
+          }
+        },
+        {
+          "match": "\\b(import)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.sibe"
+            }
+          }
+        }
+      ]
+    },
+    "struct-declaration": {
+      "begin": "\\b(struct)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.struct.sibe"
+        },
+        "2": {
+          "name": "entity.name.type.sibe"
+        },
+        "3": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#chars"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "name": "storage.modifier.visibility.sibe",
+          "match": "\\bpub\\b"
+        },
+        {
+          "match": "\\b(?:(let)|(const))?\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.let.sibe"
+            },
+            "2": {
+              "name": "storage.modifier.const.sibe"
+            },
+            "3": {
+              "name": "variable.other.property.sibe"
+            },
+            "4": {
+              "name": "punctuation.separator.type.sibe"
+            }
+          }
+        },
+        {
+          "include": "#type-expression"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "enum-declaration": {
+      "begin": "\\b(enum)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.enum.sibe"
+        },
+        "2": {
+          "name": "entity.name.type.sibe"
+        },
+        "3": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.brackets.curly.sibe"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.brackets.curly.sibe"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#strings"
+            },
+            {
+              "include": "#chars"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "include": "#constants"
+            },
+            {
+              "name": "storage.modifier.visibility.sibe",
+              "match": "\\bpub\\b"
+            },
+            {
+              "match": "\\b(?:(let)|(const))?\\s*([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+              "captures": {
+                "1": {
+                  "name": "storage.modifier.let.sibe"
+                },
+                "2": {
+                  "name": "storage.modifier.const.sibe"
+                },
+                "3": {
+                  "name": "variable.other.property.sibe"
+                },
+                "4": {
+                  "name": "punctuation.separator.type.sibe"
+                }
+              }
+            },
+            {
+              "include": "#type-expression"
+            },
+            {
+              "include": "#operators"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        {
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.sibe"
+            }
+          }
+        },
+        {
+          "include": "#type-expression"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "impl-declaration": {
+      "match": "\\b(impl)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.impl.sibe"
+        },
+        "2": {
+          "name": "entity.name.type.sibe"
+        }
+      }
+    },
+    "function-declaration": {
+          "begin": "\\b(func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.function.sibe"
+            },
+            "2": {
+              "name": "entity.name.function.sibe"
+            }
+          },
+          "end": "(?=\\{)|(?=^\\s*\\b(?:pub|func|struct|enum|impl|import)\\b)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "begin": "\\(",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.brackets.round.sibe"
+                }
+              },
+              "end": "\\)",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.brackets.round.sibe"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "#comments"
+                },
+                {
+                  "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=:)",
+                  "captures": {
+                    "1": {
+                      "name": "variable.parameter.sibe"
+                    }
+                  }
+                },
+                {
+                  "include": "#type-expression"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            },
+            {
+              "include": "#type-expression"
+            }
+          ]
+        },
+    "type-expression": {
+      "patterns": [
+        {
+          "name": "keyword.operator.type.optional.sibe",
+          "match": "\\?"
+        },
+        {
+          "name": "keyword.operator.type.pointer.sibe",
+          "match": "\\*"
+        },
+        {
+          "name": "punctuation.brackets.square.sibe",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.separator.sibe",
+          "match": "[:;]"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#qualified-type"
+        },
+        {
+          "include": "#primitive-types"
+        },
+        {
+          "include": "#user-types"
+        }
+      ]
+    },
+    "variable-declarations": {
+      "patterns": [
+        {
+          "begin": "\\b(const)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.const.sibe"
+            },
+            "2": {
+              "name": "variable.other.constant.sibe"
+            },
+            "3": {
+              "name": "punctuation.separator.type.sibe"
+            }
+          },
+          "end": "(?==)|$",
+          "patterns": [
+            {
+              "include": "#type-expression"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(let)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.let.sibe"
+            },
+            "2": {
+              "name": "variable.other.readwrite.sibe"
+            },
+            "3": {
+              "name": "punctuation.separator.type.sibe"
+            }
+          },
+          "end": "(?==)|$",
+          "patterns": [
+            {
+              "include": "#type-expression"
+            }
+          ]
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:==)",
+          "captures": {
+            "1": {
+              "name": "variable.other.constant.sibe"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.const.sibe"
+            }
+          }
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:=)",
+          "captures": {
+            "1": {
+              "name": "variable.other.readwrite.sibe"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.let.sibe"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.sibe",
+          "match": "\\b(if|else|while|for|in|return|break|continue|panic|match)\\b"
+        },
+        {
+          "name": "keyword.operator.cast.sibe",
+          "match": "\\bas\\b"
+        },
+        {
+          "name": "storage.modifier.visibility.sibe",
+          "match": "\\bpub\\b"
+        },
+        {
+          "name": "storage.modifier.sibe",
+          "match": "\\b(let|const)\\b"
+        },
+        {
+          "name": "storage.type.function.sibe",
+          "match": "\\bfunc\\b"
+        },
+        {
+          "name": "storage.type.struct.sibe",
+          "match": "\\bstruct\\b"
+        },
+        {
+          "name": "storage.type.enum.sibe",
+          "match": "\\benum\\b"
+        },
+        {
+          "name": "storage.type.impl.sibe",
+          "match": "\\bimpl\\b"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "match": "\\b(print|println|eprint|eprintln|format|box|sizeof)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "support.function.builtin.sibe"
+        }
+      }
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.sibe",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.sibe",
+          "match": "\\b(null)\\b"
+        },
+        {
+          "name": "variable.other.constant.sibe",
+          "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
+        }
+      ]
+    },
+    "self-keyword": {
+      "name": "variable.language.self.sibe",
+      "match": "\\bself\\b"
+    },
+    "struct-literal": {
+      "begin": "(?:\\b([a-zA-Z_][a-zA-Z0-9_]*)(\\.))?(?:\\b([a-zA-Z_][a-zA-Z0-9_]*)(\\.))?\\b([A-Z][a-zA-Z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.type.sibe"
+        },
+        "2": {
+          "name": "punctuation.accessor.dot.sibe"
+        },
+        "3": {
+          "name": "entity.name.type.sibe"
+        },
+        "4": {
+          "name": "punctuation.accessor.dot.sibe"
+        },
+        "5": {
+          "name": "entity.name.type.sibe"
+        },
+        "6": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.brackets.curly.sibe"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)(?!=)",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.sibe"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.sibe"
+            }
+          }
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "qualified-type": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)(\\.)([A-Z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.sibe"
+        },
+        "2": {
+          "name": "punctuation.accessor.dot.sibe"
+        },
+        "3": {
+          "name": "entity.name.type.sibe"
+        }
+      }
+    },
+    "primitive-types": {
+      "name": "entity.name.type.primitive.sibe",
+      "match": "\\b(void|bool|string|i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)\\b"
+    },
+    "user-types": {
+      "name": "entity.name.type.sibe",
+      "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)(\\.)([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.sibe"
+            },
+            "2": {
+              "name": "punctuation.accessor.dot.sibe"
+            },
+            "3": {
+              "name": "entity.name.function.sibe"
+            }
+          }
+        },
+        {
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)(\\.)([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "variable.other.sibe"
+            },
+            "2": {
+              "name": "punctuation.accessor.dot.sibe"
+            },
+            "3": {
+              "name": "entity.name.function.sibe"
+            }
+          }
+        },
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.sibe"
+            }
+          }
+        }
+      ]
+    },
+    "member-access": {
+      "match": "(\\.)([a-zA-Z_][a-zA-Z0-9_]*)\\b(?!\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.dot.sibe"
+        },
+        "2": {
+          "name": "variable.other.property.sibe"
+        }
+      }
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.sibe",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.assignment.sibe",
+          "match": ":==|:=|="
+        },
+        {
+          "name": "keyword.operator.range.sibe",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.elvis.sibe",
+          "match": "\\?:"
+        },
+        {
+          "name": "keyword.operator.ternary.sibe",
+          "match": "\\?|:"
+        },
+        {
+          "name": "keyword.operator.comparison.sibe",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.sibe",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.bitwise.sibe",
+          "match": "<<|>>|&|\\||\\^|~"
+        },
+        {
+          "name": "keyword.operator.arithmetic.sibe",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.accessor.dot.sibe",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.separator.comma.sibe",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.semicolon.sibe",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.brackets.round.sibe",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.brackets.curly.sibe",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.brackets.square.sibe",
+          "match": "[\\[\\]]"
+        }
+      ]
+    },
+    "identifiers": {
+      "name": "variable.other.sibe",
+      "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "Function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:params}) ${3:void} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a Sibe function"
+  },
+  "Public Function": {
+    "prefix": "pfunc",
+    "body": [
+      "pub func ${1:name}(${2:params}) ${3:void} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a public Sibe function"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "func main() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define the main entry function"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:field}: ${3:i32}$0",
+      "}"
+    ],
+    "description": "Define a Sibe struct"
+  },
+  "Public Struct": {
+    "prefix": "pstruct",
+    "body": [
+      "pub struct ${1:Name} {",
+      "\tpub ${2:field}: ${3:i32}$0",
+      "}"
+    ],
+    "description": "Define a public Sibe struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:Variant}$0",
+      "}"
+    ],
+    "description": "Define a Sibe enum"
+  },
+  "Impl Block": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:Type} {",
+      "\tfunc ${2:method}(${3:self: *${1:Type}}) ${4:void} {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Implement methods on a Sibe struct or enum"
+  },
+  "Public Block": {
+    "prefix": "pub",
+    "body": [
+      "pub {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a public visibility block"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:expr} {",
+      "\t${2:pattern} => ${3:result},",
+      "\t_ => ${4:default}$0",
+      "}"
+    ],
+    "description": "Pattern match expression"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If conditional block"
+  },
+  "If Else Statement": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition} {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If-else conditional block"
+  },
+  "If Inline Expression": {
+    "prefix": "ifexpr",
+    "body": [
+      "if ${1:condition} : ${2:then_expr} ?: ${3:else_expr}"
+    ],
+    "description": "Inline conditional expression (if cond : a ?: b)"
+  },
+  "For In Range": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in (${2:0}..${3:10}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "For-in range loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Mutable Variable (let)": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name}: ${2:i32} = ${3:0}"
+    ],
+    "description": "Explicitly typed mutable variable"
+  },
+  "Constant (const)": {
+    "prefix": "const",
+    "body": [
+      "const ${1:NAME}: ${2:i32} = ${3:0}"
+    ],
+    "description": "Explicitly typed constant"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": [
+      "import ${1:std/io}"
+    ],
+    "description": "Import a Sibe module"
+  },
+  "Grouped Import": {
+    "prefix": "imports",
+    "body": [
+      "import {",
+      "\t${1:std/io}$0",
+      "}"
+    ],
+    "description": "Grouped module imports"
+  },
+  "Print Line": {
+    "prefix": "println",
+    "body": [
+      "println(\"${1:{}}\", ${2:value})"
+    ],
+    "description": "Print formatted output with newline"
+  },
+  "Panic": {
+    "prefix": "panic",
+    "body": [
+      "panic(\"${1:message}\")"
+    ],
+    "description": "Abort execution with formatted panic message"
+  }
+}

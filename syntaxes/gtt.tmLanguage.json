@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Sibe Manifest",
+  "scopeName": "source.gtt",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#section-header" },
+    { "include": "#key-value-line" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.gtt",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.gtt",
+          "match": "(?<!:)//.*$"
+        }
+      ]
+    },
+    "section-header": {
+      "match": "^\\s*(@(?:app|lib|deps|release|dev|no-opt))\\b",
+      "captures": {
+        "1": { "name": "keyword.control.section.gtt" }
+      }
+    },
+    "key-value-line": {
+      "begin": "^\\s*(?:(name|description|version|syntax|entry|authors|license|homepage|opt|lto|verify-ir|debug)|([A-Za-z0-9_.\\-/]+))\\s*(:)",
+      "beginCaptures": {
+        "1": { "name": "support.type.property-name.gtt" },
+        "2": { "name": "entity.name.tag.dependency.gtt" },
+        "3": { "name": "punctuation.separator.key-value.gtt" }
+      },
+      "end": "(?=(?<!:)//)|$",
+      "patterns": [
+        { "include": "#block-comment-inline" },
+        { "include": "#urls" },
+        { "include": "#booleans" },
+        { "include": "#semver" },
+        { "include": "#paths" },
+        { "include": "#numbers" },
+        { "include": "#strings" }
+      ]
+    },
+    "block-comment-inline": {
+      "name": "comment.block.gtt",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    "urls": {
+      "name": "markup.underline.link.gtt string.unquoted.url.gtt",
+      "match": "https?://[^\\s]+"
+    },
+    "booleans": {
+      "name": "constant.language.boolean.gtt",
+      "match": "\\b(true|false|static|system|dynamic|shared)\\b"
+    },
+    "semver": {
+      "patterns": [
+        {
+          "name": "keyword.operator.semver.gtt",
+          "match": "(>=|<=|>|<|\\^|~)"
+        },
+        {
+          "name": "constant.numeric.semver.gtt",
+          "match": "\\bv?(?:0|[1-9]\\d*|\\*)\\.(?:0|[1-9]\\d*|\\*)\\.(?:0|[1-9]\\d*|\\*)(?:-[0-9A-Za-z.-]+)?\\b"
+        }
+      ]
+    },
+    "paths": {
+      "name": "string.unquoted.path.gtt",
+      "match": "(?:\\.\\.?[/\\\\]|/)[^\\s]+"
+    },
+    "numbers": {
+      "name": "constant.numeric.integer.gtt",
+      "match": "\\b\\d+\\b"
+    },
+    "strings": {
+      "name": "string.quoted.double.gtt",
+      "begin": "\"",
+      "end": "\""
+    }
+  }
+}

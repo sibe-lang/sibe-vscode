@@ -1,0 +1,180 @@
+{
+  "name": "sibe-lang",
+  "displayName": "The Sibe Programming Language",
+  "description": "Sibe language support for Visual Studio Code",
+  "version": "0.1.0",
+  "icon": "images/sibe.png",
+  "publisher": "sibe-lang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "sibe",
+    "sib",
+    "language",
+    "sibe-lang",
+    "sibe lang",
+    "gtt",
+    "sibe.gtt",
+    "programming language"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "sibe",
+        "aliases": [
+          "Sibe",
+          "sibe"
+        ],
+        "extensions": [
+          ".sib"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/dotSib-light.svg",
+          "dark": "./icons/dotSib-dark.svg"
+        }
+      },
+      {
+        "id": "gtt",
+        "aliases": [
+          "Sibe Gate Manifest",
+          "gtt"
+        ],
+        "extensions": [
+          ".gtt"
+        ],
+        "filenames": [
+          "sibe.gtt"
+        ],
+        "configuration": "./gtt.language-configuration.json",
+        "icon": {
+          "light": "./icons/dotGtt.svg",
+          "dark": "./icons/dotGtt.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sibe",
+        "scopeName": "source.sibe",
+        "path": "./syntaxes/sibe.tmLanguage.json"
+      },
+      {
+        "language": "gtt",
+        "scopeName": "source.gtt",
+        "path": "./syntaxes/gtt.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "sibe",
+        "path": "./snippets/sibe.json"
+      }
+    ],
+    "semanticTokenTypes": [
+      {
+        "id": "ownership",
+        "superType": "variable",
+        "description": "A symbol with tracked ownership or borrowing state in Sibe."
+      }
+    ],
+    "semanticTokenModifiers": [
+      {
+        "id": "borrowed",
+        "description": "A variable or reference currently borrowed."
+      },
+      {
+        "id": "moved",
+        "description": "A value whose ownership has been moved."
+      },
+      {
+        "id": "mutable",
+        "description": "A mutable binding declared with let or :=."
+      },
+      {
+        "id": "optional",
+        "description": "A nullable or optional type/value (?T)."
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "sibe",
+        "scopes": {
+          "ownership": [
+            "variable.other.sibe"
+          ],
+          "*.borrowed": [
+            "storage.modifier.sibe"
+          ],
+          "*.mutable": [
+            "variable.other.readwrite.sibe"
+          ],
+          "*.optional": [
+            "keyword.operator.type.optional.sibe"
+          ]
+        }
+      }
+    ],
+    "configuration": {
+      "title": "The Sibe Programming Language",
+      "properties": {
+        "sibe.server.path": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to the whisker-ls language server binary."
+        },
+        "sibe.compiler.path": {
+          "type": "string",
+          "default": "sibe",
+          "description": "Path to the sibe compiler and toolchain CLI binary."
+        },
+        "sibe.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces communication between VS Code and the whisker-ls language server."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sibe-lang/sibe-vscode.git"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package-bundle",
+    "compile": "tsc -noEmit",
+    "package-bundle": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.91.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "allowScripts": {
+    "@vscode/vsce@4.1.1": true,
+    "@vscode/vsce-sign@2.1.1": true,
+    "keytar@7.9.0": true,
+    "esbuild@0.28.2": true
+  }
+}
