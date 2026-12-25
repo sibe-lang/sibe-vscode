@@ -1,0 +1,62 @@
+
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - "v*"
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.2)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run compile
+
+      - name: Build extension
+        run: npm run vscode:prepublish
+
+      - name: Package VSIX
+        run: npx vsce package
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VSIX=$(find . -maxdepth 1 -name "*.vsix" -print -quit)
+
+          if [ -z "$VSIX" ]; then
+            echo "VSIX file not found."
+            exit 1
+          fi
+
+          gh release create "$TAG" \
+            "$VSIX" \
+            --title "Sibe VS Code Extension $TAG" \
+            --generate-notes
